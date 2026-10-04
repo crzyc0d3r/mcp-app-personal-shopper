@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.skybridge/
+.env*
+*.tsbuildinfo
+coverage/
+.DS_Store
+__pycache__/
+.vercel/
