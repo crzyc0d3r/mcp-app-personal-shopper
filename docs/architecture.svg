@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="877" height="1074" viewBox="0 0 877 1074" role="img" aria-labelledby="title description">
+  <title id="title">Personal shopper MCP app workflow from User to catalog.ts</title>
+  <desc id="description">User → Model (chats). User → shop view (React, sandboxed iframe) (clicks). Model → search-products (has view) (tool call). search-products (has view) → Model (structuredContent (model + view)). search-products (has view) → shop view (React, sandboxed iframe) (_meta (view only) + ui:// resource). shop view (React, sandboxed iframe) → view state cart + data-llm (useViewState / data-llm). view state cart + data-llm → Model (read on next turn). Model → suggest-pairings (cart ids). shop view (React, sandboxed iframe) → create-checkout (useCallTool (Check out)). search-products (has view) → catalog.ts cart.ts. suggest-pairings → catalog.ts cart.ts. create-checkout → catalog.ts cart.ts.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-branch" class="glyph"><circle cx="12" cy="8" r="5"/><circle cx="12" cy="40" r="5"/><circle cx="36" cy="8" r="5"/><path d="M12 13v22m24-22c0 21-24 3-24 22"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-eye" class="glyph"><path d="M2 24Q24-8 46 24 24 56 2 24Z"/><circle cx="24" cy="24" r="8"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+  </defs>
+  <rect x="1" y="1" width="875" height="1072" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="330" y="136.99" width="371" height="749.01" rx="17"/>
+    <rect class="panel" x="8" y="356.99" width="314" height="657.01" rx="17"/>
+    <g class="gray"><path d="M538.42,68.41 C515.29,101.2 479.87,151.4 454.37,187.54" class="edge-bg"/><path d="M538.42,68.41 C515.29,101.2 479.87,151.4 454.37,187.54" class="edge"/><polygon class="arrow" points="457.62,189.19 448.73,195.52 451.72,185.03"/></g>
+    <g class="gray"><path d="M585.65,68.43 C647.48,160.34 801.2,420.89 682,585.99 676.79,593.21 670.67,599.58 663.89,605.19" class="edge-bg"/><path d="M585.65,68.43 C647.48,160.34 801.2,420.89 682,585.99 676.79,593.21 670.67,599.58 663.89,605.19" class="edge"/><polygon class="arrow" points="666.35,607.86 655.92,611.07 662.07,602.06"/></g>
+    <g class="gray"><path d="M412.5,267.29 C402.34,297.36 386.53,338.46 373,348.99 355.58,362.54 344.29,348.31 324,356.99 294.48,369.63 265.57,390.32 242.45,409.52" class="edge-bg"/><path d="M412.5,267.29 C402.34,297.36 386.53,338.46 373,348.99 355.58,362.54 344.29,348.31 324,356.99 294.48,369.63 265.57,390.32 242.45,409.52" class="edge"/><polygon class="arrow" points="245.1,412.01 234.92,415.94 240.42,406.52"/></g>
+    <g class="gray"><path d="M181.54,418.7 C172.71,381.92 166.33,326.11 195,289.99 212.74,267.65 279.23,253 335.86,244.31" class="edge-bg"/><path d="M181.54,418.7 C172.71,381.92 166.33,326.11 195,289.99 212.74,267.65 279.23,253 335.86,244.31" class="edge"/><polygon class="arrow" points="335.03,240.79 345.75,242.85 336.08,247.92"/></g>
+    <g class="gray"><path d="M239.3,495.21 C246.72,502.33 253.94,510.05 260,517.99 280.5,544.85 268.04,564.36 294,585.99 306.63,596.52 321.03,605.2 336.21,612.35" class="edge-bg"/><path d="M239.3,495.21 C246.72,502.33 253.94,510.05 260,517.99 280.5,544.85 268.04,564.36 294,585.99 306.63,596.52 321.03,605.2 336.21,612.35" class="edge"/><polygon class="arrow" points="337.53,609 345.52,616.43 334.64,615.6"/></g>
+    <g class="gray"><path d="M507.78,685.42 C512.48,709.08 519.43,740.15 528,766.99 529,770.12 530.09,773.32 531.25,776.52" class="edge-bg"/><path d="M507.78,685.42 C512.48,709.08 519.43,740.15 528,766.99 529,770.12 530.09,773.32 531.25,776.52" class="edge"/><polygon class="arrow" points="534.53,775.01 534.85,785.92 527.8,777.59"/></g>
+    <g class="gray"><path d="M654.41,789.62 C662.47,783.2 669.57,775.71 675,766.99 712.17,707.28 685.62,676.53 666,608.99 621.52,455.9 606.46,410.42 502,289.99 497.75,285.09 492.98,280.39 487.96,275.95" class="edge-bg"/><path d="M654.41,789.62 C662.47,783.2 669.57,775.71 675,766.99 712.17,707.28 685.62,676.53 666,608.99 621.52,455.9 606.46,410.42 502,289.99 497.75,285.09 492.98,280.39 487.96,275.95" class="edge"/><polygon class="arrow" points="486.04,279.04 480.39,269.71 490.63,273.48"/></g>
+    <g class="gray"><path d="M349.81,236.42 C261.34,240.93 119.74,253.76 83,289.99 50.56,321.98 59.59,470.58 71,494.99 72.96,499.18 75.4,503.17 78.18,506.94" class="edge-bg"/><path d="M349.81,236.42 C261.34,240.93 119.74,253.76 83,289.99 50.56,321.98 59.59,470.58 71,494.99 72.96,499.18 75.4,503.17 78.18,506.94" class="edge"/><polygon class="arrow" points="80.82,504.48 84.84,514.62 75.37,509.2"/></g>
+    <g class="gray"><path d="M377.33,685.41 C361.32,692.04 345.47,699.57 331,707.99 295.7,728.54 261.02,758.8 235.39,783.66" class="edge-bg"/><path d="M377.33,685.41 C361.32,692.04 345.47,699.57 331,707.99 295.7,728.54 261.02,758.8 235.39,783.66" class="edge"/><polygon class="arrow" points="237.99,786.15 228.13,790.82 232.93,781.02"/></g>
+    <g class="gray"><path d="M235.43,495.32 C240.96,502.27 245.81,509.91 249,517.99 260.08,546.11 259.53,557.66 249,585.99 207.27,698.23 114.73,677.75 73,789.99 58.13,829.99 63.08,844.5 73,886 74.52,892.36 76.73,898.79 79.31,905.05" class="edge-bg"/><path d="M235.43,495.32 C240.96,502.27 245.81,509.91 249,517.99 260.08,546.11 259.53,557.66 249,585.99 207.27,698.23 114.73,677.75 73,789.99 58.13,829.99 63.08,844.5 73,886 74.52,892.36 76.73,898.79 79.31,905.05" class="edge"/><polygon class="arrow" points="82.38,903.1 83.39,913.97 75.83,906.1"/></g>
+    <g class="gray"><path d="M121.41,586.48 C100.15,631.45 64.42,714.47 51,789.99 42.83,835.94 33.7,851.66 51,895 52.57,898.94 54.54,902.77 56.8,906.47" class="edge-bg"/><path d="M121.41,586.48 C100.15,631.45 64.42,714.47 51,789.99 42.83,835.94 33.7,851.66 51,895 52.57,898.94 54.54,902.77 56.8,906.47" class="edge"/><polygon class="arrow" points="59.52,904.07 62.54,914.55 53.64,908.25"/></g>
+    <g class="gray"><path d="M171.18,862.43 C161.99,875.89 151.21,891.68 141.19,906.37" class="edge-bg"/><path d="M171.18,862.43 C161.99,875.89 151.21,891.68 141.19,906.37" class="edge"/><polygon class="arrow" points="144.36,908.13 135.57,914.6 138.4,904.06"/></g>
+    <rect fill="var(--cluster)" x="382" y="140.99" width="267" height="34" rx="8"/><text x="515.5" y="163.59" class="head">AI host (ChatGPT, Claude, …)</text>
+    <rect fill="var(--cluster)" x="53" y="360.99" width="224" height="34" rx="8"/><text x="165" y="383.59" class="head">MCP server (Skybridge)</text>
+    <g class="ink"><rect class="node" x="489" y="0" width="146" height="68" rx="26"/><circle class="well" cx="520" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(506.8,20.8) scale(.55)"/><text x="583" y="40" class="main">User</text></g>
+    <g class="violet"><rect class="node" x="350" y="198.99" width="146" height="68" rx="14"/><circle class="well" cx="381" cy="232.99" r="20"/><use xlink:href="#i-chip" transform="translate(367.8,219.79) scale(.55)"/><text x="444" y="238.99" class="main">Model</text></g>
+    <g class="violet"><rect class="node" x="349.5" y="608.99" width="303" height="76" rx="14"/><circle class="well" cx="380.5" cy="646.99" r="20"/><use xlink:href="#i-eye" transform="translate(367.3,633.79) scale(.55)"/><text x="522" y="641.49" class="main">shop view</text><text x="522" y="664.49" class="sub">(React, sandboxed iframe)</text></g>
+    <g class="green"><rect class="node" x="450" y="790" width="206" height="76" rx="14"/><circle class="well" cx="481" cy="828" r="20"/><use xlink:href="#i-db" transform="translate(467.8,814.8) scale(.55)"/><text x="574" y="822.5" class="main">view state</text><text x="574" y="845.5" class="sub">cart + data-llm</text></g>
+    <g class="blue"><rect class="node" x="84.5" y="418.99" width="217" height="76" rx="14"/><circle class="well" cx="115.5" cy="456.99" r="20"/><use xlink:href="#i-search" transform="translate(102.3,443.79) scale(.55)"/><text x="214" y="451.49" class="main">search-products</text><text x="214" y="474.49" class="sub">(has view)</text></g>
+    <g class="blue"><rect class="node" x="27.5" y="517.99" width="221" height="68" rx="14"/><circle class="well" cx="58.5" cy="551.99" r="20"/><use xlink:href="#i-stack" transform="translate(45.3,538.79) scale(.55)"/><text x="159" y="557.99" class="main">suggest-pairings</text></g>
+    <g class="blue"><rect class="node" x="86" y="794" width="216" height="68" rx="14"/><circle class="well" cx="117" cy="828" r="20"/><use xlink:href="#i-branch" transform="translate(103.8,814.8) scale(.55)"/><text x="215" y="834" class="main">create-checkout</text></g>
+    <g class="ink"><rect class="node" x="28" y="918" width="160" height="76" rx="14"/><circle class="well" cx="59" cy="956" r="20"/><use xlink:href="#i-db" transform="translate(45.8,942.8) scale(.55)"/><text x="129" y="950.5" class="main">catalog.ts</text><text x="129" y="973.5" class="sub">cart.ts</text></g>
+    <g class="gray"><rect class="pill" x="524.93" y="94.99" width="63" height="30" rx="10"/><text x="556.43" y="115.59" class="badge">chats</text></g>
+    <g class="gray"><rect class="pill" x="717.95" y="304.49" width="64" height="30" rx="10"/><text x="749.95" y="325.09" class="badge">clicks</text></g>
+    <g class="gray"><rect class="pill" x="407.86" y="304.49" width="84" height="30" rx="10"/><text x="449.86" y="325.09" class="badge">tool call</text></g>
+    <g class="gray"><rect class="pill" x="199" y="293.99" width="164" height="51" rx="10"/><text x="281" y="314.59" class="badge">structuredContent</text><text x="281" y="335.59" class="badge">(model + view)</text></g>
+    <g class="gray"><rect class="pill" x="298" y="526.49" width="174" height="51" rx="10"/><text x="385" y="547.09" class="badge">_meta (view only) +</text><text x="385" y="568.09" class="badge">ui:// resource</text></g>
+    <g class="gray"><rect class="pill" x="532" y="711.99" width="137" height="51" rx="10"/><text x="600.5" y="732.59" class="badge">useViewState /</text><text x="600.5" y="753.59" class="badge">data-llm</text></g>
+    <g class="gray"><rect class="pill" x="663.05" y="536.99" width="157" height="30" rx="10"/><text x="741.55" y="557.59" class="badge">read on next turn</text></g>
+    <g class="gray"><rect class="pill" x="87" y="304.49" width="78" height="30" rx="10"/><text x="126" y="325.09" class="badge">cart ids</text></g>
+    <g class="gray"><rect class="pill" x="335" y="711.99" width="168" height="51" rx="10"/><text x="419" y="732.59" class="badge">useCallTool (Check</text><text x="419" y="753.59" class="badge">out)</text></g>
+  </g>
+</svg>

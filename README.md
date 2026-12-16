@@ -1,4 +1,4 @@
-# mcp-app-personal-shopper
+# Personal shopper MCP app
 
 A small, complete **MCP App**: an outdoor-gear "personal shopper" whose product
 cards, cart and checkout button render *inside* the AI chat (ChatGPT, Claude, or
@@ -38,7 +38,7 @@ The app answers "who sees what" explicitly:
   remounts and hands it to the model on the next turn, so "what's in my cart?"
   is answered from real state, not a guess.
 * **`data-llm` narration** describes what is on screen ("Ridgeline Trail Runner
-  (fw-trail-01), $129.00, 2 in cart"), so the user can say "this one" and the
+  (fw-trail-01), `$129.00`, 2 in cart"), so the user can say "this one" and the
   model can resolve it.
 * **`create-checkout`** has no view. The UI calls it directly from the "Check out"
   button, so checkout never makes a round trip through the model. The server
@@ -52,60 +52,11 @@ the model's context on purpose.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    U([User]) -- chats --> M[Model]
-    U -- clicks --> V
-
-    subgraph Host["AI host (ChatGPT, Claude, …)"]
-        M
-        V["shop view<br/>(React, sandboxed iframe)"]
-        S[("view state<br/>cart + data-llm")]
-    end
-
-    subgraph Server["MCP server (Skybridge)"]
-        SP["search-products<br/>(has view)"]
-        SG[suggest-pairings]
-        CO[create-checkout]
-        CAT[("catalog.ts<br/>cart.ts")]
-    end
-
-    M -- tool call --> SP
-    SP -- "structuredContent (model + view)" --> M
-    SP -- "_meta (view only) + ui:// resource" --> V
-    V -- "useViewState / data-llm" --> S
-    S -- read on next turn --> M
-    M -- cart ids --> SG
-    V -- "useCallTool (Check out)" --> CO
-    SP & SG & CO --> CAT
-```
+![Personal shopper MCP app workflow from User to catalog.ts](docs/architecture.svg)
 
 ### A full conversation
 
-```mermaid
-sequenceDiagram
-    actor U as User
-    participant M as Model
-    participant V as shop view
-    participant S as View state
-    participant T as MCP server
-
-    U->>M: I need gear for trail running
-    M->>T: search-products(query="running")
-    T-->>M: structuredContent (ids, prices, stock)
-    T-->>V: mount with structuredContent + _meta
-    U->>V: Add to cart: Ridgeline Trail Runner
-    V->>S: cart = {fw-trail-01: 1}
-    U->>M: What's in my cart? What else would go with it?
-    M->>S: read cart
-    M->>T: suggest-pairings(cartIds=[fw-trail-01])
-    T-->>M: pk-vest-01, jk-wind-01
-    M->>T: search-products(ids=[pk-vest-01, jk-wind-01])
-    T-->>V: new cards
-    U->>V: Check out
-    V->>T: create-checkout(items)
-    T-->>V: orderId, total, checkoutUrl
-```
+![A shopper searches the catalog, adds a product and requests matching items before checkout.](docs/sequence.svg)
 
 ## Code map
 
