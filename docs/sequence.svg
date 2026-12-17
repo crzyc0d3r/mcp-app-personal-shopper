@@ -2,45 +2,51 @@
   <title id="title">A shopper searches the catalog, adds a product and requests matching items before checkout.</title>
   <desc id="description">User → Model — I need gear for trail running. Model → MCP server — search-products(query="running"). MCP server → Model — structuredContent (ids, prices, stock). MCP server → shop view — mount with structuredContent + _meta. User → shop view — Add to cart: Ridgeline Trail Runner. shop view → View state — cart = {fw-trail-01: 1}. User → Model — What's in my cart? What else would go with it?. Model → View state — read cart. Model → MCP server — suggest-pairings(cartIds=[fw-trail-01]). MCP server → Model — pk-vest-01, jk-wind-01. Model → MCP server — search-products(ids=[pk-vest-01, jk-wind-01]). MCP server → shop view — new cards. User → shop view — Check out. shop view → MCP server — create-checkout(items). MCP server → shop view — orderId, total, checkoutUrl.</desc>
   <style>
-    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
-    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
-    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
-    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
-    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
-    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
-    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
-    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
-    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
-    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
-    @media(prefers-color-scheme:dark){
-      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
-      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
-    }
-  </style>
-  <rect x="1" y="1" width="1078" height="1064" rx="22" class="page"/>
-  <path class="edge dash" d="M121.6,79V1044" style="color:var(--border)"/>
-  <path class="edge dash" d="M330.8,79V1044" style="color:var(--border)"/>
-  <path class="edge dash" d="M540,79V1044" style="color:var(--border)"/>
-  <path class="edge dash" d="M749.2,79V1044" style="color:var(--border)"/>
-  <path class="edge dash" d="M958.4,79V1044" style="color:var(--border)"/>
-  <g class="ink"><rect class="node" x="25" y="22" width="193.2" height="57" rx="13"/><text x="121.6" y="56.5" class="main">User</text></g>
-  <g class="ink"><rect class="node" x="234.2" y="22" width="193.2" height="57" rx="13"/><text x="330.8" y="56.5" class="main">Model</text></g>
-  <g class="ink"><rect class="node" x="443.4" y="22" width="193.2" height="57" rx="13"/><text x="540" y="56.5" class="main">shop view</text></g>
-  <g class="ink"><rect class="node" x="652.6" y="22" width="193.2" height="57" rx="13"/><text x="749.2" y="56.5" class="main">View state</text></g>
-  <g class="ink"><rect class="node" x="861.8" y="22" width="193.2" height="57" rx="13"/><text x="958.4" y="56.5" class="main">MCP server</text></g>
-  <g class="blue"><rect fill="var(--bg)" x="103.2" y="103" width="246" height="29" rx="8"/><text x="226.2" y="123.1" class="badge">I need gear for trail running</text><path class="edge" d="M121.6,138H321.8"/><circle cx="121.6" cy="138" r="4.1" fill="currentColor"/><path class="arrow" d="M319.8,133v10l11 -5Z"/></g>
-  <g class="blue"><rect fill="var(--bg)" x="493.1" y="165" width="303" height="29" rx="8"/><text x="644.6" y="185.1" class="badge">search-products(query="running")</text><path class="edge" d="M330.8,200H949.4"/><circle cx="330.8" cy="200" r="4.1" fill="currentColor"/><path class="arrow" d="M947.4,195v10l11 -5Z"/></g>
-  <g class="green"><rect fill="var(--bg)" x="485.1" y="227" width="319" height="29" rx="8"/><text x="644.6" y="247.1" class="badge">structuredContent (ids, prices, stock)</text><path class="edge dash" d="M958.4,262H339.8"/><circle cx="958.4" cy="262" r="4.1" fill="currentColor"/><path class="arrow" d="M341.8,257v10l-11 -5Z"/></g>
-  <g class="green"><rect fill="var(--bg)" x="579.2" y="289" width="340" height="29" rx="8"/><text x="749.2" y="309.1" class="badge">mount with structuredContent + _meta</text><path class="edge dash" d="M958.4,324H549"/><circle cx="958.4" cy="324" r="4.1" fill="currentColor"/><path class="arrow" d="M551,319v10l-11 -5Z"/></g>
-  <g class="blue"><rect fill="var(--bg)" x="179.8" y="351" width="302" height="29" rx="8"/><text x="330.8" y="371.1" class="badge">Add to cart: Ridgeline Trail Runner</text><path class="edge" d="M121.6,386H531"/><circle cx="121.6" cy="386" r="4.1" fill="currentColor"/><path class="arrow" d="M529,381v10l11 -5Z"/></g>
-  <g class="blue"><rect fill="var(--bg)" x="552.1" y="413" width="185" height="29" rx="8"/><text x="644.6" y="433.1" class="badge">cart = {fw-trail-01: 1}</text><path class="edge" d="M540,448H740.2"/><circle cx="540" cy="448" r="4.1" fill="currentColor"/><path class="arrow" d="M738.2,443v10l11 -5Z"/></g>
-  <g class="blue"><rect fill="var(--bg)" x="98.2" y="475" width="256" height="50" rx="8"/><text x="226.2" y="495.1" class="badge">What's in my cart? What else</text><text x="226.2" y="516.1" class="badge">would go with it?</text><path class="edge" d="M121.6,531H321.8"/><circle cx="121.6" cy="531" r="4.1" fill="currentColor"/><path class="arrow" d="M319.8,526v10l11 -5Z"/></g>
-  <g class="blue"><rect fill="var(--bg)" x="493.5" y="558" width="93" height="29" rx="8"/><text x="540" y="578.1" class="badge">read cart</text><path class="edge" d="M330.8,593H740.2"/><circle cx="330.8" cy="593" r="4.1" fill="currentColor"/><path class="arrow" d="M738.2,588v10l11 -5Z"/></g>
-  <g class="blue"><rect fill="var(--bg)" x="479.1" y="620" width="331" height="29" rx="8"/><text x="644.6" y="640.1" class="badge">suggest-pairings(cartIds=[fw-trail-01])</text><path class="edge" d="M330.8,655H949.4"/><circle cx="330.8" cy="655" r="4.1" fill="currentColor"/><path class="arrow" d="M947.4,650v10l11 -5Z"/></g>
-  <g class="green"><rect fill="var(--bg)" x="544.6" y="682" width="200" height="29" rx="8"/><text x="644.6" y="702.1" class="badge">pk-vest-01, jk-wind-01</text><path class="edge dash" d="M958.4,717H339.8"/><circle cx="958.4" cy="717" r="4.1" fill="currentColor"/><path class="arrow" d="M341.8,712v10l-11 -5Z"/></g>
-  <g class="blue"><rect fill="var(--bg)" x="449.1" y="744" width="391" height="29" rx="8"/><text x="644.6" y="764.1" class="badge">search-products(ids=[pk-vest-01, jk-wind-01])</text><path class="edge" d="M330.8,779H949.4"/><circle cx="330.8" cy="779" r="4.1" fill="currentColor"/><path class="arrow" d="M947.4,774v10l11 -5Z"/></g>
-  <g class="green"><rect fill="var(--bg)" x="698.2" y="806" width="102" height="29" rx="8"/><text x="749.2" y="826.1" class="badge">new cards</text><path class="edge dash" d="M958.4,841H549"/><circle cx="958.4" cy="841" r="4.1" fill="currentColor"/><path class="arrow" d="M551,836v10l-11 -5Z"/></g>
-  <g class="blue"><rect fill="var(--bg)" x="279.8" y="868" width="102" height="29" rx="8"/><text x="330.8" y="888.1" class="badge">Check out</text><path class="edge" d="M121.6,903H531"/><circle cx="121.6" cy="903" r="4.1" fill="currentColor"/><path class="arrow" d="M529,898v10l11 -5Z"/></g>
-  <g class="blue"><rect fill="var(--bg)" x="645.2" y="930" width="208" height="29" rx="8"/><text x="749.2" y="950.1" class="badge">create-checkout(items)</text><path class="edge" d="M540,965H949.4"/><circle cx="540" cy="965" r="4.1" fill="currentColor"/><path class="arrow" d="M947.4,960v10l11 -5Z"/></g>
-  <g class="green"><rect fill="var(--bg)" x="631.7" y="992" width="235" height="29" rx="8"/><text x="749.2" y="1012.1" class="badge">orderId, total, checkoutUrl</text><path class="edge dash" d="M958.4,1027H549"/><circle cx="958.4" cy="1027" r="4.1" fill="currentColor"/><path class="arrow" d="M551,1022v10l-11 -5Z"/></g>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; text-anchor: middle; fill: #f1f5fc; font-weight: 700; letter-spacing: -.3px; }
+    .hero { fill: currentColor; font-weight: 700; letter-spacing: -.6px; }
+    .detail { fill: #c0cfe2; font-weight: 400; letter-spacing: 0; }
+    .inverse { fill: #10213a; }
+    .label { fill: currentColor; font-weight: 600; letter-spacing: 0; }
+    .line,.glyph { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+    .return { stroke-dasharray: 8 8; }
+
+    .blue {color:#8eb5ff} .green {color:#57e0cb} .violet {color:#8eb5ff} .neutral,.gray {color:#c1d4ea}
+    .amber,.red {color:#ffad79} .ink {color:#10213a}
+    .ink .box,.ink .node {fill:#dae8fa;stroke:none} .ink text {fill:#10213a}
+    .green .box,.green .node {fill:#103633;stroke:#347d74} .blue .box,.blue .node {fill:#192e50;stroke:#466a9d}
+    .page {fill:#101b2a} .outline {stroke:#304157;stroke-width:2}
+    .panel {fill:#203249;stroke:#849db9;stroke-width:1.5}
+    .edge {stroke:currentColor;stroke-width:3;stroke-linecap:round;fill:none}
+    .dash {stroke-dasharray:8 8} .arrow {fill:currentColor}
+    .tag,.mini,.badge {fill:currentColor;font-weight:600}
+    .body {fill:#c0cfe2;font-weight:400}
+    .node,.box {fill:#203249;stroke:currentColor;stroke-width:1.5}
+    .pill {fill:#152538;stroke:#304157}
+    </style>
+  <rect x="1" y="1" width="1078" height="1064" rx="22" class="page outline"/>
+  <path class="edge dash" d="M121.6,79V1044" style="color:#37506f"/>
+  <path class="edge dash" d="M330.8,79V1044" style="color:#37506f"/>
+  <path class="edge dash" d="M540,79V1044" style="color:#37506f"/>
+  <path class="edge dash" d="M749.2,79V1044" style="color:#37506f"/>
+  <path class="edge dash" d="M958.4,79V1044" style="color:#37506f"/>
+  <g class="ink"><rect class="node" x="25" y="22" width="193.2" height="57" rx="28"/><text x="121.6" y="56.5" class="main" font-size="18">User</text></g>
+  <g class="ink"><rect class="node" x="234.2" y="22" width="193.2" height="57" rx="28"/><text x="330.8" y="56.5" class="main" font-size="18">Model</text></g>
+  <g class="ink"><rect class="node" x="443.4" y="22" width="193.2" height="57" rx="28"/><text x="540" y="56.5" class="main" font-size="18">shop view</text></g>
+  <g class="ink"><rect class="node" x="652.6" y="22" width="193.2" height="57" rx="28"/><text x="749.2" y="56.5" class="main" font-size="18">View state</text></g>
+  <g class="ink"><rect class="node" x="861.8" y="22" width="193.2" height="57" rx="28"/><text x="958.4" y="56.5" class="main" font-size="18">MCP server</text></g>
+  <g class="blue"><rect fill="#101b2a" x="103.2" y="103" width="246" height="29" rx="8"/><text x="226.2" y="123.1" class="badge" font-size="17">I need gear for trail running</text><path class="edge" d="M121.6,138H321.8"/><circle cx="121.6" cy="138" r="4.1" fill="currentColor"/><path class="arrow" d="M319.8,133v10l11 -5Z"/></g>
+  <g class="blue"><rect fill="#101b2a" x="493.1" y="165" width="303" height="29" rx="8"/><text x="644.6" y="185.1" class="badge" font-size="17">search-products(query="running")</text><path class="edge" d="M330.8,200H949.4"/><circle cx="330.8" cy="200" r="4.1" fill="currentColor"/><path class="arrow" d="M947.4,195v10l11 -5Z"/></g>
+  <g class="amber"><rect fill="#101b2a" x="485.1" y="227" width="319" height="29" rx="8"/><text x="644.6" y="247.1" class="badge" font-size="17">structuredContent (ids, prices, stock)</text><path class="edge dash" d="M958.4,262H339.8"/><circle cx="958.4" cy="262" r="4.1" fill="currentColor"/><path class="arrow" d="M341.8,257v10l-11 -5Z"/></g>
+  <g class="amber"><rect fill="#101b2a" x="579.2" y="289" width="340" height="29" rx="8"/><text x="749.2" y="309.1" class="badge" font-size="17">mount with structuredContent + _meta</text><path class="edge dash" d="M958.4,324H549"/><circle cx="958.4" cy="324" r="4.1" fill="currentColor"/><path class="arrow" d="M551,319v10l-11 -5Z"/></g>
+  <g class="blue"><rect fill="#101b2a" x="179.8" y="351" width="302" height="29" rx="8"/><text x="330.8" y="371.1" class="badge" font-size="17">Add to cart: Ridgeline Trail Runner</text><path class="edge" d="M121.6,386H531"/><circle cx="121.6" cy="386" r="4.1" fill="currentColor"/><path class="arrow" d="M529,381v10l11 -5Z"/></g>
+  <g class="blue"><rect fill="#101b2a" x="552.1" y="413" width="185" height="29" rx="8"/><text x="644.6" y="433.1" class="badge" font-size="17">cart = {fw-trail-01: 1}</text><path class="edge" d="M540,448H740.2"/><circle cx="540" cy="448" r="4.1" fill="currentColor"/><path class="arrow" d="M738.2,443v10l11 -5Z"/></g>
+  <g class="blue"><rect fill="#101b2a" x="98.2" y="475" width="256" height="50" rx="8"/><text x="226.2" y="495.1" class="badge" font-size="17">What's in my cart? What else</text><text x="226.2" y="516.1" class="badge" font-size="17">would go with it?</text><path class="edge" d="M121.6,531H321.8"/><circle cx="121.6" cy="531" r="4.1" fill="currentColor"/><path class="arrow" d="M319.8,526v10l11 -5Z"/></g>
+  <g class="blue"><rect fill="#101b2a" x="493.5" y="558" width="93" height="29" rx="8"/><text x="540" y="578.1" class="badge" font-size="17">read cart</text><path class="edge" d="M330.8,593H740.2"/><circle cx="330.8" cy="593" r="4.1" fill="currentColor"/><path class="arrow" d="M738.2,588v10l11 -5Z"/></g>
+  <g class="blue"><rect fill="#101b2a" x="479.1" y="620" width="331" height="29" rx="8"/><text x="644.6" y="640.1" class="badge" font-size="17">suggest-pairings(cartIds=[fw-trail-01])</text><path class="edge" d="M330.8,655H949.4"/><circle cx="330.8" cy="655" r="4.1" fill="currentColor"/><path class="arrow" d="M947.4,650v10l11 -5Z"/></g>
+  <g class="amber"><rect fill="#101b2a" x="544.6" y="682" width="200" height="29" rx="8"/><text x="644.6" y="702.1" class="badge" font-size="17">pk-vest-01, jk-wind-01</text><path class="edge dash" d="M958.4,717H339.8"/><circle cx="958.4" cy="717" r="4.1" fill="currentColor"/><path class="arrow" d="M341.8,712v10l-11 -5Z"/></g>
+  <g class="blue"><rect fill="#101b2a" x="449.1" y="744" width="391" height="29" rx="8"/><text x="644.6" y="764.1" class="badge" font-size="17">search-products(ids=[pk-vest-01, jk-wind-01])</text><path class="edge" d="M330.8,779H949.4"/><circle cx="330.8" cy="779" r="4.1" fill="currentColor"/><path class="arrow" d="M947.4,774v10l11 -5Z"/></g>
+  <g class="amber"><rect fill="#101b2a" x="698.2" y="806" width="102" height="29" rx="8"/><text x="749.2" y="826.1" class="badge" font-size="17">new cards</text><path class="edge dash" d="M958.4,841H549"/><circle cx="958.4" cy="841" r="4.1" fill="currentColor"/><path class="arrow" d="M551,836v10l-11 -5Z"/></g>
+  <g class="blue"><rect fill="#101b2a" x="279.8" y="868" width="102" height="29" rx="8"/><text x="330.8" y="888.1" class="badge" font-size="17">Check out</text><path class="edge" d="M121.6,903H531"/><circle cx="121.6" cy="903" r="4.1" fill="currentColor"/><path class="arrow" d="M529,898v10l11 -5Z"/></g>
+  <g class="blue"><rect fill="#101b2a" x="645.2" y="930" width="208" height="29" rx="8"/><text x="749.2" y="950.1" class="badge" font-size="17">create-checkout(items)</text><path class="edge" d="M540,965H949.4"/><circle cx="540" cy="965" r="4.1" fill="currentColor"/><path class="arrow" d="M947.4,960v10l11 -5Z"/></g>
+  <g class="amber"><rect fill="#101b2a" x="631.7" y="992" width="235" height="29" rx="8"/><text x="749.2" y="1012.1" class="badge" font-size="17">orderId, total, checkoutUrl</text><path class="edge dash" d="M958.4,1027H549"/><circle cx="958.4" cy="1027" r="4.1" fill="currentColor"/><path class="arrow" d="M551,1022v10l-11 -5Z"/></g>
 </svg>
